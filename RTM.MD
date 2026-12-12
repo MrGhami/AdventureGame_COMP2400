@@ -4,9 +4,17 @@ GDD version: 1.7.0 (Revision 2026.11.30.8)
 
 | Requirement / Reference | Implementation / Artifact | Verification / Evidence | Status | Notes |
 | --- | --- | --- | --- | --- |
-| AGB-FR-001 | Room constructor and `Connect` graph | xUnit `RoomTests`, `RoomConnectionTests` | IMPLEMENTED—UNVERIFIED | Three-room dungeon slice |
-| AGB-FR-002 | `ShowRoom(player.CurrentRoom)` on move and LOOK | Manual LOOK in Entrance, Gallery, Archive | PARTIAL | Visible-room slice |
-| AGB-FR-003 | `Player.TryMove`, GO dispatch | xUnit `PlayerTests` round trip; manual commands | PARTIAL | Closed-door blocking pending |
-| AGB-FR-004 | Missing-neighbor and invalid-direction handling | xUnit accepted/rejected-move tests; manual GO NORTH, GO UP | PARTIAL | Connected-room movement rejection |
-| AGB-NFR-001–003 | Interactive console and input guards | xUnit `InputTests`; manual grammar and EOF scenarios | PARTIAL | Introductory command set |
-| AGB-RULE-003 | Persistent `CurrentRoom` reference | xUnit room-identity and inspection tests | PARTIAL | Persistent location state |
+| AGB-FR-001 | Inherited `Room.Connect` | Room-connection regression tests | IMPLEMENTED—UNVERIFIED | Three interconnected rooms remain available. |
+| AGB-FR-002 | Extended `ShowRoom` | LOOK in the three visible sample rooms | PARTIAL | Dark-room visibility is not implemented. |
+| AGB-FR-003 | Inherited `TryMove`, GO | Movement regression tests and manual route | PARTIAL | Ordinary exits work; closed-door blocking is not implemented. |
+| AGB-FR-004 | Inherited `TryMove`, GO | Invalid-direction and absent-exit tests | PARTIAL | Doors and other blockers are not modeled. |
+| AGB-FR-008 | `Room.Items`, `PlaceItem`, `ShowRoom` | Room-collection test; Gallery LOOK | IMPLEMENTED—UNVERIFIED | Several collectible items in one room. |
+| AGB-FR-009 | `Player.TryTake`, TAKE branch | Transfer and rejection tests; manual TAKE | IMPLEMENTED—UNVERIFIED | Current-room item selection. |
+| AGB-FR-010 | `Player.Inventory`, `ShowInventory` | Multi-item test; empty and populated INVENTORY | IMPLEMENTED—UNVERIFIED | Multi-item possession and display. |
+| AGB-FR-011 | `Player.TryDrop`, `Room.PlaceItem`, DROP branch | Drop/retake test; manual route | IMPLEMENTED—UNVERIFIED | Transfer to the current room. |
+| AGB-RULE-001 | Initial placement and transfer operations | Source/destination membership checks | PARTIAL | Cross-room setup duplicates are not prevented. |
+| AGB-RULE-002 | `TryTake`, `TryDrop` | Transfer and rejection tests | IMPLEMENTED—UNVERIFIED | Successful operations move the original reference. |
+| AGB-RULE-003 | Persistent room and player collections | Travel/drop/retake tests; manual route | PARTIAL | Item changes persist. |
+| AGB-NFR-001 | Console command loop | Manual command scenarios | IMPLEMENTED—UNVERIFIED | Text interface. |
+| AGB-NFR-002 | `TryTake`, `TryDrop`, console messages | Success and rejection scenarios | PARTIAL | Explanatory feedback. |
+| AGB-NFR-003 | Input and target checks, EOF handling | Input tests; malformed-command scenarios | PARTIAL | Supported invalid commands and targets are handled. |

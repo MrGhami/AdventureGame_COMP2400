@@ -14,15 +14,23 @@ public class Room
 
 	public IReadOnlyList<Item> Items => _items.AsReadOnly();
 
+	public bool IsLit { get; }
+
 	public Room? North { get; private set; }
 	public Room? South { get; private set; }
 	public Room? East { get; private set; }
 	public Room? West { get; private set; }
 
-	public Room(string name, string description)
+	public Room(string name, string description) : this(name, description, true)
+	{
+
+	}
+
+	public Room(string name, string description, bool isLit)
 	{
 		Name = name;
 		Description = description;
+		IsLit = isLit;
 	}
 
 	public Room? GetNeighbor(string direction)

@@ -244,7 +244,7 @@ public class Program
 
 		foreach (Goblin goblin in room.Goblins)
 		{
-			Console.WriteLine($"  Creature: {goblin.Name}");
+			Console.WriteLine($"  Creature: {goblin.Describe()}");
 		}
 
 		if (room.Chest is TreasureChest chest)

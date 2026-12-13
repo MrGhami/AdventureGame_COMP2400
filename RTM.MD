@@ -1,42 +1,50 @@
 # GDD Requirement Traceability Matrix
 
-GDD version: 1.7.0 (Revision 2026.11.30.8)
+- **GDD version:** 1.7.0 (Revision 2026.11.30.8)
+- **Status key:** VERIFIED = implemented and covered by passing automated tests and a recorded demonstration run.
+- **Demonstration runs:** files in [`docs/demo`](docs/demo) (see README §4). Run the automated checks with `dotnet test`.
 
 | Requirement | Implementation / Artifact | Verification / Evidence | Status | Notes |
 | --- | --- | --- | --- | --- |
-| AGB-FR-001 | Workshop, validated reciprocal `Room.Connect`, inherited `TryMove` | Initial-null, reciprocal-identity, before/after GO, and post-interaction Door travel checks | IMPLEMENTED—UNVERIFIED | Connection creation is delegated to Room; existing movement and Door checks remain. |
-| AGB-FR-002 | Workshop, validated reciprocal `Room.Connect`, inherited `TryMove` | Initial-null, reciprocal-identity, before/after GO, and post-interaction Door travel checks | IMPLEMENTED—UNVERIFIED | Connection creation is delegated to Room; existing movement and Door checks remain. |
-| AGB-FR-003 | Door-aware, Goblin-aware `Player.TryMove` | Blocked location and direction; post-retreat NORTH assertions | IMPLEMENTED—UNVERIFIED | Current lesson's movement slice only. |
-| AGB-FR-004 | Door-aware, Goblin-aware `Player.TryMove` | Blocked location and direction; post-retreat NORTH assertions | IMPLEMENTED—UNVERIFIED | Current lesson's movement slice only. |
-| AGB-FR-005 | Existing Grue check and guarded `ShowRoom(Player)` | Dark OPEN, malformed OPEN, hidden-Chest tests | IMPLEMENTED—UNVERIFIED | Inherited behavior receives targeted regression checks. |
-| AGB-FR-006 | Existing Grue check and guarded `ShowRoom(Player)` | Dark OPEN, malformed OPEN, hidden-Chest tests | IMPLEMENTED—UNVERIFIED | Inherited behavior receives targeted regression checks. |
-| AGB-FR-007 | Existing Grue check, Lamp exception, Lamp override | Dark unsafe USE and Lamp toggle regressions | IMPLEMENTED—UNVERIFIED | Grue evaluation remains before normal use. |
-| AGB-FR-008 | Inherited transfer methods and one *Lamp* instance | Reference-identity tests and TAKE/DROP scenarios | IMPLEMENTED—UNVERIFIED | Transfers preserve *Lamp* identity and switch state. |
-| AGB-FR-009 | `Room.Items`, `Player.TryTake`, `Player.Inventory` | Treasure transfer and noncollectible Chest cases | IMPLEMENTED—UNVERIFIED | Uses inherited Item-transfer operations. |
-| AGB-FR-010 | `Room.Items`, `Player.TryTake`, `Player.Inventory` | Treasure transfer and noncollectible Chest cases | IMPLEMENTED—UNVERIFIED | Uses inherited Item-transfer operations. |
-| AGB-FR-011 | `Room.Items`, `Player.TryTake`, `Player.Inventory` | Treasure transfer and noncollectible Chest cases | IMPLEMENTED—UNVERIFIED | Uses inherited Item-transfer operations. |
-| AGB-FR-012 | `Item.TryUse`, `UseCommand.Execute`, Player inventory selection | Virtual-use and command scenarios | IMPLEMENTED—UNVERIFIED | A well-formed USE delegates to the selected carried Item. |
-| AGB-FR-013 | Lamp, Potion, and Weapon overrides; Player recovery | Lamp, healthy/wounded Potion, and Weapon tests | IMPLEMENTED—UNVERIFIED | Healing consumes Potion only on success. |
-| AGB-FR-014 | `IOpenable`, Door, TreasureChest, OpenCommand | Missing/wrong Key, repeat OPEN, Door regression | IMPLEMENTED—UNVERIFIED | Door behavior is preserved; Chest Key is not consumed. |
-| AGB-FR-015 | `IOpenable`, Door, TreasureChest, OpenCommand | Missing/wrong Key, repeat OPEN, Door regression | IMPLEMENTED—UNVERIFIED | Door behavior is preserved; Chest Key is not consumed. |
-| AGB-FR-016 | `IOpenable`, Door, TreasureChest, OpenCommand | Missing/wrong Key, repeat OPEN, Door regression | IMPLEMENTED—UNVERIFIED | Door behavior is preserved; Chest Key is not consumed. |
-| AGB-FR-017 | Lever, `Room.PlaceLever`, `InteractCommand` | Direct state tests and console activation/repetition scenarios | IMPLEMENTED—UNVERIFIED | The Lever slice enables a previously unavailable passage. |
-| AGB-FR-018 | `Room.Goblins`, `PlaceGoblin`, Workshop Goblin | Placement, unplaced direct-call, and visibility tests | PARTIAL | Current slice stores Goblins; broader creature variety remains. |
-| AGB-FR-019 | `Goblin.GuardedDirection`, `FindGuard` | Registered, unplaced, remote, and unguarded cases | PARTIAL | Grue remains distinct; Goblin removal follows with Weapon. |
-| AGB-FR-020 | Inherited Goblin and Program defeat path | Weapon traversal and fatal-Goblin paths | IMPLEMENTED—UNVERIFIED | No new movement or Goblin code required. |
-| AGB-FR-021 | `TreasureChest`, `Room.PlaceChest`, Inner Hall setup | Initial containment and locked-state tests | IMPLEMENTED—UNVERIFIED | Chest contains Treasure before release. |
-| AGB-FR-022 | `TreasureChest.TryOpen`, `Room.PlaceItem`, inherited TAKE | Pre-opening rejection, single release, transfer tests | IMPLEMENTED—UNVERIFIED | Treasure is inaccessible to TAKE until release. |
-| AGB-FR-023 | `Player.Carries(treasure)` in `Program.Main` | Winning console path and no-premature-win test | IMPLEMENTED—UNVERIFIED | Victory uses designated object identity. |
-| AGB-FR-024 | Inherited Goblin and Program defeat path | Weapon traversal and fatal-Goblin paths | IMPLEMENTED—UNVERIFIED | No new movement or Goblin code required. |
-| AGB-FR-025 | Existing QUIT branch | Separate quit scenario and post-Victory QUIT suppression | IMPLEMENTED—UNVERIFIED | QUIT remains normal game control. |
-| AGB-RULE-001 | Contained reference, Room collection, Player inventory | Identity/location assertions and repeated OPEN | IMPLEMENTED—UNVERIFIED | Same Treasure instance persists across locations. |
-| AGB-RULE-002 | Contained reference, Room collection, Player inventory | Identity/location assertions and repeated OPEN | IMPLEMENTED—UNVERIFIED | Same Treasure instance persists across locations. |
-| AGB-RULE-003 | Contained reference, Room collection, Player inventory | Identity/location assertions and repeated OPEN | IMPLEMENTED—UNVERIFIED | Same Treasure instance persists across locations. |
-| AGB-RULE-004 | `IOpenable` shared capability with distinct implementations | Interface lookup and unsupported TAKE/OPEN cases | IMPLEMENTED—UNVERIFIED | Objects differ in applicable actions and effects. |
-| AGB-RULE-005 | `IOpenable` shared capability with distinct implementations | Interface lookup and unsupported TAKE/OPEN cases | IMPLEMENTED—UNVERIFIED | Objects differ in applicable actions and effects. |
-| AGB-NFR-001 | Console command loop | Manual command scenarios | IMPLEMENTED—UNVERIFIED | Text interface. |
-| AGB-NFR-002 | OPEN error and success feedback | Console and domain rejection cases | IMPLEMENTED—UNVERIFIED | Recognized but unavailable targets do not cause ordinary crashes. |
-| AGB-NFR-003 | OPEN error and success feedback | Console and domain rejection cases | IMPLEMENTED—UNVERIFIED | Recognized but unavailable targets do not cause ordinary crashes. |
-| AGB-NFR-004 | Full winning route and separate Grue/Goblin/QUIT paths | Repeatable manual scenarios provided, not yet executed | PARTIAL | Demonstration paths must be run and recorded. |
-| AGB-NFR-005 | Existing solution plus build/run commands | `dotnet build`, `dotnet test`, `dotnet run` specified | PARTIAL | Final repository submission and build verification remain required. |
-| AGB-NFR-006 | Guarded room display; existing command-start Grue logic | Player-based dark-room display and Grue regression tests | IMPLEMENTED—UNVERIFIED | Creature details remain concealed without illumination. |
+| AGB-FR-001 | `Room`, `Room.Connect` (reciprocal links); 8 rooms built in `Program.Main` | `RoomTests`, `RoomConnectionTests`; demo runs A, C | VERIFIED | Entrance, Gallery, Archive, Chapel, Crypt, Storage, Workshop, Inner Hall. |
+| AGB-FR-002 | `Program.ShowRoom(Player)` on entry and `LOOK` | `LampTests`, `DoorTests`, `LeverTests`; runs A, C | VERIFIED | Shows description, exits, items, doors, mechanisms, creatures, and chest. |
+| AGB-FR-003 | `Player.TryMove` (neighbor, Door, and Goblin checks); `GoCommand` | `PlayerTests`, `DoorTests.TryMove_RejectsClosedDoorWithoutChangingReturnDirection`, `FinalDungeonTests.UnlockedClosedDoor_BlocksUntilOpenedWithoutAKey`; run A | VERIFIED | Closed doors block movement until opened. |
+| AGB-FR-004 | `Player.TryMove` failure messages; `GoCommand` "You remain in …" | `PlayerTests.TryMove_MissingExitPreservesLocation`, `TryMove_UnsupportedDirectionPreservesLocation`; runs A, B | VERIFIED | Location and return direction stay unchanged on failure. |
+| AGB-FR-005 | `Room.IsLit`, `Program.HasLight`, guarded `ShowRoom(Player)` | `DarknessStateTests`, `LampTests.ActiveLamp_IlluminatesArchiveAfterDropAndCanBeRecovered`, `FinalDungeonTests.ActiveLampInAnotherRoom_DoesNotIlluminateTheCrypt`; run C | VERIFIED | A switched-on Lamp lights only the room that contains it. |
+| AGB-FR-006 | Central Grue check in `Program.Main` (syntax → hazard → execute); `Player.ReturnDirection`; safe Lamp reactivation | `GrueCommandTests`, `FinalDungeonTests.DarkCrypt_OtherAvailableExitIsFatalButEntryRouteIsSafe`, `DroppedSwitchedOffLampInDarkness_DoesNotProtectTakeOrUse`; runs C, D1–D5 | VERIFIED | Unknown/malformed commands and `QUIT` are safe; light loss is hazardous from the next command. |
+| AGB-FR-007 | `Lamp : Item`, `Lamp.Toggle`, `Lamp.TryUse` | `LampTests`, `ItemUseTests.VirtualUse_SelectsLampOverrideAndOrdinaryItemFallback`; run C | VERIFIED | Must be carried to toggle; TAKE/DROP keep the switch state; USE does not auto-display the room. |
+| AGB-FR-008 | `Room.Items`, `Room.PlaceItem` | `ItemTests.Room_StoresOriginalReferencesAndRejectsDuplicatePlacement`; run A | VERIFIED | |
+| AGB-FR-009 | `Player.TryTake`, `TakeCommand` | `TakeTests`; run A | VERIFIED | |
+| AGB-FR-010 | `Player.Inventory`, `Program.ShowInventory`, `InventoryCommand` | `TakeTests.TryTake_CarriesOriginalItemsFromDifferentRooms`; run A | VERIFIED | |
+| AGB-FR-011 | `Player.TryDrop`, `DropCommand` | `TakeTests.TryDrop_PersistsThroughTravelAndCanBeRetaken`; run A | VERIFIED | |
+| AGB-FR-012 | `UseCommand` (selects a carried item), virtual `Item.TryUse` | `ItemUseTests`, `LampTests.UseCommand_ImplementsTheInheritedInterface`; runs A, B | VERIFIED | `USE <object> [ON <target>]` grammar via `UseCommand.TryParseArguments`. |
+| AGB-FR-013 | Overrides in `Lamp`, `Potion`, `Weapon`; `Player.TryRecoverWithPotion`; `Room.RemoveGoblin` | `ItemUseTests` (Potion healthy/wounded, Weapon named/unavailable target); run A | VERIFIED | Lamp and Potion reject a target; Weapon requires one. |
+| AGB-FR-014 | `Door` (Iron Door locked, Wooden Door unlocked and closed), `TreasureChest` (locked) | `DoorTests`, `FinalDungeonTests.UnlockedClosedDoor_BlocksUntilOpenedWithoutAKey`, `TreasureChestTests`; run A | VERIFIED | |
+| AGB-FR-015 | `Door.TryOpen`, `TreasureChest.TryOpen` (exact key reference, not consumed) | `DoorTests.TryOpen_RequiresExactCarriedKeyAndDoesNotConsumeIt`, `TreasureChestTests.Chest_BeginsLockedWithContainedTreasureAndRejectsLookalikeKey`; run A | VERIFIED | The Iron Key cannot open the chest. |
+| AGB-FR-016 | `IOpenable`, `OpenCommand`, `Room.FindOpenable` | `DoorTests.UnlockedDoor_OpensWithoutAKey`, `TreasureChestTests.Chest_OpeningReleasesSameItemOnceAndTakeMovesItToPlayer`; runs A, B | VERIFIED | Repeated OPEN reports "already open" without a state change. |
+| AGB-FR-017 | `Lever : IInteractable`, `Room.PlaceInteractable`, `InteractCommand` | `LeverTests`, `InteractableTests`; run A | VERIFIED | Repeated INTERACT reports the passage is already open. |
+| AGB-FR-018 | `Room.Goblins`, `Room.PlaceGoblin` | `GoblinTests.Placement_*` | VERIFIED | |
+| AGB-FR-019 | abstract `Creature`, `Goblin : Creature` (`GuardedDirection`, `TryBlockPassage`); Grue in `Program` | `GoblinTests`, `CreatureTests`; runs A, E | VERIFIED | The Goblin reacts only to its guarded exit; the Grue only to darkness. |
+| AGB-FR-020 | `Goblin.TryBlockPassage`, `Player.ReceiveGoblinAttack`, `Weapon.TryUse` | `GoblinTests.GuardedMovement_WoundsThenDefeatsWithoutMoving`, `ItemUseTests.Weapon_DefeatsLocalGoblinAndUnblocksInheritedMovement`; runs A, E | VERIFIED | |
+| AGB-FR-021 | `TreasureChest` holding the Treasure; `Room.PlaceChest` | `TreasureChestTests.Chest_BeginsLockedWithContainedTreasureAndRejectsLookalikeKey` | VERIFIED | |
+| AGB-FR-022 | `TreasureChest.TryOpen` releases the Treasure into `Room.Items` once | `TreasureChestTests`, `GrueCommandTests.Treasure_LockedThenReleasedAndTakenEndsGameInVictory`; run A | VERIFIED | `TAKE TREASURE` fails before the chest is open. |
+| AGB-FR-023 | `player.Carries(treasure)` check in `Program.Main` | `GrueCommandTests.Treasure_LockedThenReleasedAndTakenEndsGameInVictory`, `Treasure_OpeningWithoutTakeDoesNotWin`; run A | VERIFIED | Opening the chest alone does not win. |
+| AGB-FR-024 | `PlayerHealth`, `Player.Defeat`, `Player.IsDefeated`, shared game-over check | `GoblinTests`, `GrueCommandTests`; runs D1–D5, E | VERIFIED | Grue and Goblin defeat share one termination path. |
+| AGB-FR-025 | `QUIT` branch in `Program.Main`; EOF maps to `QUIT` | `InputTests.NormalizeInput_NullStillMapsToQuit`; runs B (lit), C (dark) | VERIFIED | |
+| AGB-RULE-001 | Unique placement at world construction; transfers move the same reference | `ItemTests`, `TakeTests`, `TreasureChestTests` | VERIFIED | Designer-enforced invariant (no global registry), as the GDD allows. |
+| AGB-RULE-002 | `Player.TryTake` / `TryDrop` use `Room.RemoveItem` / `PlaceItem` | `TakeTests` | VERIFIED | |
+| AGB-RULE-003 | Persistent objects (rooms, doors, lever links, removed Goblin, items) | `TakeTests.TryDrop_PersistsThroughTravelAndCanBeRetaken`, `LeverTests`, `ItemUseTests`; run A (revisits) | VERIFIED | |
+| AGB-RULE-004 | Commands reject inapplicable targets (`TAKE LEVER`, `INTERACT IRON DOOR`, `USE OLD COIN`) | `LeverTests.DisplayAndInventory_UseCorrectObjectCategories`, `ItemUseTests`; runs A, B | VERIFIED | The Grue still takes precedence in darkness. |
+| AGB-RULE-005 | Polymorphism: `Item.TryUse` overrides; `IOpenable`; `IInteractable` | `ItemUseTests`, `TreasureChestTests.Room_FindOpenableRetainsIronDoorAndFindsTheChest`, `InteractableTests` | VERIFIED | |
+| AGB-NFR-001 | Console text interface (`Program.Main`) | All console play-through tests; all demo runs | VERIFIED | |
+| AGB-NFR-002 | Feedback messages for every command outcome | `GrueCommandTests`, `FinalDungeonTests`; run B | VERIFIED | |
+| AGB-NFR-003 | `NormalizeInput`, per-command `HasValidArguments`, null-safe lookups | `InputTests`, `GrueCommandTests`; run B | VERIFIED | Invalid input never crashes the game. |
+| AGB-NFR-004 | Repeatable demonstration scripts | `docs/demo/*.txt`; README §4 | VERIFIED | Runs A–E cover every GDD §9 checklist item. |
+| AGB-NFR-005 | `AdventureGame.slnx`, game and test projects, README build instructions | `dotnet restore`, `dotnet build`, `dotnet test`, `dotnet run` | VERIFIED | |
+| AGB-NFR-006 | `ICommand.DescribeInterruptedAttempt` in every command | `GrueCommandTests.InterruptedCommands_KeepTheirNarrationAndSkipNormalEffects`; runs D1–D5 | VERIFIED | Narration never reveals hidden contents or claims success. |
+
+## Bonus
+
+| Feature | Implementation | Evidence |
+| --- | --- | --- |
+| Dungeon map (`MAP`) | `MapCommand`, `Player.VisitedRooms`, `Player.HasVisited` | `MapCommandTests`; run A |

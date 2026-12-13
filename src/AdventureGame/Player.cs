@@ -8,6 +8,10 @@ public class Player
 
 	public string? ReturnDirection { get; private set; }
 
+	private readonly List<Room> _visitedRooms = new List<Room>();
+
+	public IReadOnlyList<Room> VisitedRooms => _visitedRooms.AsReadOnly();
+
 	public PlayerHealth Health { get; private set; } = PlayerHealth.Healthy;
 	public bool IsDefeated => Health == PlayerHealth.Defeated;
 
@@ -18,6 +22,7 @@ public class Player
 	public Player(Room startingRoom)
 	{
 		CurrentRoom = startingRoom ?? throw new ArgumentNullException(nameof(startingRoom));
+		_visitedRooms.Add(CurrentRoom);
 	}
 
 	public bool TryMove(string direction, out string message)
@@ -67,6 +72,12 @@ public class Player
 		};
 
 		CurrentRoom = destination;
+
+		if (!HasVisited(destination))
+		{
+			_visitedRooms.Add(destination);
+		}
+
 		message = $"You move {direction} to {CurrentRoom.Name}.";
 		return true;
 	}
@@ -159,5 +170,10 @@ public class Player
 		Health = PlayerHealth.Healthy;
 		message = "You drink the Potion and recover. You are Healthy.";
 		return true;
+	}
+
+	public bool HasVisited(Room room)
+	{
+		return _visitedRooms.Exists(visited => ReferenceEquals(visited, room));
 	}
 }

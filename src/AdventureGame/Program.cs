@@ -22,6 +22,14 @@ public class Program
 		Room innerHall = new Room("Inner Hall", "A quiet hall behind the workshop.");
 		gallery.Connect(EAST, storage);
 
+		// GDD 9.1 / AGB-FR-014: an initially unlocked, closed door, and
+		// GDD 9.2: a normally dark room with more than one exit.
+		Room chapel = new Room("Chapel", "A small chapel with a cracked stained-glass window.");
+		Room crypt = new Room("Crypt", "A cold crypt lined with silent stone tombs.", false);
+		gallery.Connect(SOUTH, chapel);
+		chapel.Connect(WEST, crypt);
+		crypt.Connect(NORTH, entrance);
+
 		Item oldCoin = new Item("Old Coin", "A tarnished coin stamped with a forgotten crest.");
 		Item copperRing = new Item("Copper Ring", "A small ring with a dull copper finish.");
 		Item brassToken = new Item("Brass Token", "A square brass token etched with a small tower.");
@@ -38,6 +46,13 @@ public class Program
 
 		archive.PlaceItem(ironKey);
 		gallery.AttachDoor(EAST, ironDoor);
+
+		Door woodenDoor = new Door("Wooden Door");
+		gallery.AttachDoor(SOUTH, woodenDoor);
+
+		// A second light source lets a switched-off Lamp be left in an unlit room (GDD 9.2).
+		Lamp lantern = new Lamp("Lantern", "A dented brass lantern with a glass chimney.");
+		chapel.PlaceItem(lantern);
 
 		Lever lever = new Lever("Lever", storage, workshop, NORTH);
 		storage.PlaceInteractable(lever);
